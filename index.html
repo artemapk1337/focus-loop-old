@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Сложно сосредоточиться — таймер фокуса и практические приёмы для работы без отвлечений.">
+  <meta name="theme-color" content="#f4efe6">
+  <title>Сложно сосредоточиться — таймер фокуса</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#timer">К таймеру</a>
+
+  <header class="site-header">
+    <div class="shell site-header__inner">
+      <a class="brand" href="#top">
+        <span class="brand__dot" aria-hidden="true"></span>
+        <span class="brand__text">сложно<br>сосредоточиться</span>
+      </a>
+
+      <button class="theme-toggle" type="button" id="theme-toggle" aria-pressed="false" aria-label="Переключить тему">
+        <span class="theme-toggle__icon" aria-hidden="true">☀</span>
+        <span class="theme-toggle__text">светлая</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="shell hero__grid">
+        <div class="hero__copy">
+          <p class="kicker">внимание — это условие, а не характер</p>
+          <h1 class="hero__title">Сложно<br>сосредоточиться?</h1>
+          <p class="hero__lead">
+            Отвлечения редко бывают силой воли. Чаще это среда, в которой трудно
+            не отвлекаться. Сначала — один интервал. Дальше будет легче.
+          </p>
+
+          <form class="intention" id="intention-form">
+            <label class="intention__label" for="intention">Над чем работаете прямо сейчас?</label>
+            <div class="intention__row">
+              <input class="intention__input" id="intention" name="intention" type="text" maxlength="120" placeholder="Например: первый абзац отчёта" autocomplete="off">
+              <button class="intention__save" type="submit">Зафиксировать</button>
+            </div>
+            <p class="intention__hint" id="intention-hint" aria-live="polite"></p>
+          </form>
+        </div>
+
+        <section class="timer-card" id="timer" aria-labelledby="timer-title">
+          <div class="timer-card__top">
+            <h2 class="timer-card__title" id="timer-title">Таймер фокуса</h2>
+            <span class="timer-card__session" id="session-count">сессий: 0</span>
+          </div>
+
+          <div class="timer-card__dial">
+            <svg class="ring" viewBox="0 0 220 220" aria-hidden="true">
+              <circle class="ring__track" cx="110" cy="110" r="96"></circle>
+              <circle class="ring__progress" id="ring-progress" cx="110" cy="110" r="96"></circle>
+            </svg>
+            <div class="timer-card__readout">
+              <span class="timer-card__time" id="time-display" role="timer" aria-live="off">25:00</span>
+              <span class="timer-card__mode" id="mode-label">фокус</span>
+            </div>
+          </div>
+
+          <div class="mode-switch" role="group" aria-label="Режим таймера">
+            <button class="mode" type="button" data-mode="focus" aria-pressed="true">Фокус · 25</button>
+            <button class="mode" type="button" data-mode="short" aria-pressed="false">Пауза · 5</button>
+            <button class="mode" type="button" data-mode="long" aria-pressed="false">Отдых · 15</button>
+          </div>
+
+          <div class="timer-card__actions">
+            <button class="timer-btn timer-btn--primary" type="button" id="start-pause">Начать</button>
+            <button class="timer-btn" type="button" id="reset">Сбросить</button>
+            <button class="timer-btn" type="button" id="skip">Пропустить</button>
+          </div>
+
+          <p class="timer-card__tip" id="timer-tip">Один интервал — одна задача. Телефон — экраном вниз.</p>
+        </section>
+      </div>
+    </section>
+
+    <section class="section shell" aria-labelledby="why-title">
+      <div class="section__head">
+        <p class="kicker">коротко о главном</p>
+        <h2 class="section__title" id="why-title">Почему внимание рассыпается</h2>
+      </div>
+      <div class="prose">
+        <p>
+          Мозг переключается на новую цель примерно за двадцать минут и теряет
+          след старой. Одно сообщение в мессенджере стоит дороже, чем кажется:
+          после него нужно заново собрать контекст задачи.
+        </p>
+        <p>
+          Второй источник — неопределённость. Если непонятно, с чего начать,
+          рука сама тянется к ленте. Задача «сделать отчёт» слишком большая,
+          задача «написать первый абзац отчёта» — уже выполнимая.
+        </p>
+      </div>
+    </section>
+
+    <section class="section shell" aria-labelledby="tips-title">
+      <div class="section__head">
+        <p class="kicker">четыре опоры</p>
+        <h2 class="section__title" id="tips-title">Что помогает</h2>
+      </div>
+
+      <ul class="tips">
+        <li class="tip">
+          <span class="tip__num" aria-hidden="true">01</span>
+          <h3 class="tip__title">Один интервал — одна задача</h3>
+          <p class="tip__text">Двадцать пять минут на конкретную задачу, пять минут паузы. После четырёх интервалов — длинный перерыв.</p>
+        </li>
+        <li class="tip">
+          <span class="tip__num" aria-hidden="true">02</span>
+          <h3 class="tip__title">Тишина по расписанию</h3>
+          <p class="tip__text">Уведомления выключаются на время интервала. Не «навсегда» — именно на двадцать пять минут.</p>
+        </li>
+        <li class="tip">
+          <span class="tip__num" aria-hidden="true">03</span>
+          <h3 class="tip__title">Внешняя память</h3>
+          <p class="tip__text">Всё, что всплывает не по делу, записывается в список и убирается с глаз. Мозг перестаёт держать это в голове.</p>
+        </li>
+        <li class="tip">
+          <span class="tip__num" aria-hidden="true">04</span>
+          <h3 class="tip__title">Одно окно</h3>
+          <p class="tip__text">На экране остаётся только то, что нужно для текущей задачи. Остальные вкладки — в отдельном окне.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="section shell" aria-labelledby="plan-title">
+      <div class="plan">
+        <div class="plan__head">
+          <p class="kicker">пять шагов</p>
+          <h2 class="section__title" id="plan-title">План на неделю</h2>
+          <p class="plan__lead">Отмечайте пункты — прогресс сохраняется в браузере.</p>
+        </div>
+        <ul class="checklist" id="checklist">
+          <li>
+            <label class="check">
+              <input type="checkbox" data-plan="1">
+              <span class="check__box" aria-hidden="true"></span>
+              <span>Выбрать два часа в день, когда отвлечения минимальны</span>
+            </label>
+          </li>
+          <li>
+            <label class="check">
+              <input type="checkbox" data-plan="2">
+              <span class="check__box" aria-hidden="true"></span>
+              <span>Разбить крупную задачу на шаги по двадцать пять минут</span>
+            </label>
+          </li>
+          <li>
+            <label class="check">
+              <input type="checkbox" data-plan="3">
+              <span class="check__box" aria-hidden="true"></span>
+              <span>Выключить уведомления на выбранные часы</span>
+            </label>
+          </li>
+          <li>
+            <label class="check">
+              <input type="checkbox" data-plan="4">
+              <span class="check__box" aria-hidden="true"></span>
+              <span>Записывать отвлечения, чтобы видеть их источники</span>
+            </label>
+          </li>
+          <li>
+            <label class="check">
+              <input type="checkbox" data-plan="5">
+              <span class="check__box" aria-hidden="true"></span>
+              <span>В конце недели пересмотреть, что сработало</span>
+            </label>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <aside class="quote shell" aria-label="Короткий вывод">
+      <p class="quote__text">«Внимание — не характер, а условие. Меняйте условия, а не себя».</p>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell site-footer__inner">
+      <p>Материал подготовлен для курса «Основы фронтенд-разработки».</p>
+      <a href="#top">Наверх ↑</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
