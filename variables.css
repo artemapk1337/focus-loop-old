@@ -1,0 +1,49 @@
+/* Переменные проекта. Основная тема — тёмная. */
+
+:root {
+  --font-main: "IBM Plex Mono", "Courier New", monospace;
+
+  --bg-color: #000028;
+  --text-color: #f1b2ce;
+  --accent-color: #ff0070;
+  --title-color: #db00ff;
+  --decor-color: #ff0070;
+  --rec-color: #ff0070;
+
+  --page-background-image: url("../images/cover-image-dark.png");
+  --page-background-color: #000028;
+
+  --content-padding: clamp(10px, 2.5vw, 20px);
+  --section-gap: clamp(40px, 8vw, 80px);
+  --card-gap: clamp(20px, 4vw, 30px);
+  --text-size: 18px;
+  --title-size: clamp(7.25rem, 7.0115rem + 1.0178vw, 7.5rem);
+}
+
+/* Светлая тема (переопределения) */
+
+html.theme-light {
+  --bg-color: #fff1f7;
+  --text-color: #353430;
+  --accent-color: #ff8dcb;
+  --title-color: #ff8dcb;
+  --decor-color: #353430;
+  --rec-color: transparent;
+
+  --page-background-image: url("../images/cover-image-light.png");
+  --page-background-color: #fff1f7;
+}
+
+/* Тёмная тема (явная кнопка) */
+
+html.theme-dark {
+  --bg-color: #000028;
+  --text-color: #f1b2ce;
+  --accent-color: #ff0070;
+  --title-color: #db00ff;
+  --decor-color: #ff0070;
+  --rec-color: #ff0070;
+
+  --page-background-image: url("../images/cover-image-dark.png");
+  --page-background-color: #000028;
+}

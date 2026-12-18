@@ -1,0 +1,21 @@
+/*
+  Файл тёмной темы: переменные и стили, которые отличаются
+  от основной (тёмной) темы. Дублирует значения из variables.css
+  для явного выбора кнопкой «Неон».
+*/
+
+:root.theme-dark {
+  --bg-color: #000028;
+  --text-color: #f1b2ce;
+  --accent-color: #ff0070;
+  --title-color: #db00ff;
+  --decor-color: #ff0070;
+  --rec-color: #ff0070;
+
+  --page-background-image: url("../images/cover-image-dark.png");
+  --page-background-color: #000028;
+}
+
+.theme-dark .page {
+  color: var(--text-color);
+}

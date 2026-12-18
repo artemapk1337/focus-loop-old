@@ -1,0 +1,97 @@
+/*
+  Файл светлой темы: переменные и стили, которые отличаются
+  от тёмной темы (основной).
+*/
+
+:root.theme-light {
+  --bg-color: #fff1f7;
+  --text-color: #353430;
+  --accent-color: #ff8dcb;
+  --title-color: #ff8dcb;
+  --decor-color: #353430;
+  --rec-color: transparent;
+
+  --page-background-image: url("../images/cover-image-light.png");
+  --page-background-color: #fff1f7;
+}
+
+.theme-light .page {
+  color: var(--text-color);
+}
+
+.theme-light .decorated-zone::before,
+.theme-light .decorated-zone::after {
+  border-color: var(--decor-color);
+}
+
+.theme-light .decorated-zone__rec {
+  display: none;
+}
+
+.theme-light .header__theme-menu-button {
+  color: var(--text-color);
+}
+
+.theme-light .header__theme-menu-button:hover {
+  border-color: color-mix(in srgb, var(--text-color) 40%, transparent);
+}
+
+.theme-light .section__title,
+.theme-light .card__title {
+  color: var(--text-color);
+  background-color: var(--accent-color);
+}
+
+.theme-light .header__description,
+.theme-light .footer__title {
+  color: var(--text-color);
+  background-color: var(--accent-color);
+}
+
+/* Авто-тема: если в системе светлая схема — применяем светлые значения */
+@media (prefers-color-scheme: light) {
+  :root:not(.theme-dark) {
+    --bg-color: #fff1f7;
+    --text-color: #353430;
+    --accent-color: #ff8dcb;
+    --title-color: #ff8dcb;
+    --decor-color: #353430;
+    --rec-color: transparent;
+
+    --page-background-image: url("../images/cover-image-light.png");
+    --page-background-color: #fff1f7;
+  }
+
+  :root:not(.theme-dark) .page {
+    color: var(--text-color);
+  }
+
+  :root:not(.theme-dark) .decorated-zone::before,
+  :root:not(.theme-dark) .decorated-zone::after {
+    border-color: var(--decor-color);
+  }
+
+  :root:not(.theme-dark) .decorated-zone__rec {
+    display: none;
+  }
+
+  :root:not(.theme-dark) .header__theme-menu-button {
+    color: var(--text-color);
+  }
+
+  :root:not(.theme-dark) .header__theme-menu-button:hover {
+    border-color: color-mix(in srgb, var(--text-color) 40%, transparent);
+  }
+
+  :root:not(.theme-dark) .section__title,
+  :root:not(.theme-dark) .card__title {
+    color: var(--text-color);
+    background-color: var(--accent-color);
+  }
+
+  :root:not(.theme-dark) .header__description,
+  :root:not(.theme-dark) .footer__title {
+    color: var(--text-color);
+    background-color: var(--accent-color);
+  }
+}
